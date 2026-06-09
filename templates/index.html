@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>PhishGuard AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+    <h1>🛡️ PhishGuard AI</h1>
+
+
+
+    <p>Machine Learning Phishing Email Detector</p>
+
+
+
+    <form action="/predict" method="POST">
+
+
+
+        <textarea
+
+        name="email"
+
+        placeholder="Paste email content here..."
+
+        required></textarea>
+
+
+
+        <button type="submit">
+
+            Analyze Email
+
+        </button>
+
+
+
+    </form>
+
+
+
+    {% if result %}
+
+
+
+    <div class="result">
+
+
+
+        <h2>{{ result }}</h2>
+
+
+
+        <p>Confidence: {{ confidence }}%</p>
+
+
+
+        <p>Risk Level: {{ risk }}</p>
+
+
+
+    </div>
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
