@@ -1,10 +1,14 @@
+import os
+from pathlib import Path
+
 from flask import Flask, render_template, request
 import joblib
 
 app = Flask(__name__)
 
-model = joblib.load("phishing_model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
+BASE_DIR = Path(__file__).resolve().parent
+model = joblib.load(BASE_DIR / "phishing_model.pkl")
+vectorizer = joblib.load(BASE_DIR / "vectorizer.pkl")
 
 @app.route("/")
 def home():
@@ -37,4 +41,4 @@ def predict():
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
